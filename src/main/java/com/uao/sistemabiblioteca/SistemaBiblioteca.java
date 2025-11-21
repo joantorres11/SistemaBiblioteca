@@ -99,6 +99,7 @@ public class SistemaBiblioteca extends JFrame implements ActionListener {
         }
     }
     
+    
     private void prestarLibro() {
         String codigo = JOptionPane.showInputDialog(this, "Ingrese codigo del libro:");
         if (codigo != null && !codigo.trim().equals("")) {
