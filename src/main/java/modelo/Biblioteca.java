@@ -13,21 +13,21 @@ public class Biblioteca {
     private ArrayList<Libro> libros;
     private ArrayList<Prestamo> prestamos;
     
-    // Constructor
+    
     public Biblioteca() {
         libros = new ArrayList<Libro>();
         prestamos = new ArrayList<Prestamo>();
         agregarLibrosIniciales();
     }
     
-    // Metodo para agregar algunos libros al inicio
+    
     private void agregarLibrosIniciales() {
         libros.add(new Libro("001", "Cien Años de Soledad", "Gabriel Garcia Marquez", "Novela"));
         libros.add(new Libro("002", "Don Quijote", "Miguel de Cervantes", "Clasico"));
         libros.add(new Libro("003", "El Principito", "Antoine de Saint-Exupery", "Infantil"));
     }
     
-    // Metodo para mostrar libros disponibles
+    
     public ArrayList<Libro> getLibrosDisponibles() {
         ArrayList<Libro> disponibles = new ArrayList<Libro>();
         for (int i = 0; i < libros.size(); i++) {
@@ -38,12 +38,12 @@ public class Biblioteca {
         return disponibles;
     }
     
-    // Metodo para ver todos los prestamos
+    
     public ArrayList<Prestamo> getPrestamoActuales() {
         return prestamos;
     }
     
-    // Metodo para prestar un libro
+    
     public boolean prestarLibro(String codigo, String usuario) {
         for (int i = 0; i < libros.size(); i++) {
             Libro libro = libros.get(i);
@@ -55,14 +55,14 @@ public class Biblioteca {
                     prestamos.add(nuevoPrestamo);
                     return true;
                 } else {
-                    return false; // Libro no disponible
+                    return false; 
                 }
             }
         }
-        return false; // Libro no encontrado
+        return false; 
     }
     
-    // Metodo para devolver un libro
+    
     public boolean devolverLibro(String codigo) {
         for (int i = 0; i < prestamos.size(); i++) {
             Prestamo prestamo = prestamos.get(i);
@@ -72,15 +72,15 @@ public class Biblioteca {
                 return true;
             }
         }
-        return false; // No se encontro el prestamo
+        return false; 
     }
     
-    // Metodo para agregar un nuevo libro
+    
     public boolean agregarLibro(String codigo, String titulo, String autor, String categoria) {
-        // Verificar que no exista el codigo
+        
         for (int i = 0; i < libros.size(); i++) {
             if (libros.get(i).getCodigo().equals(codigo)) {
-                return false; // Ya existe
+                return false; 
             }
         }
         Libro nuevoLibro = new Libro(codigo, titulo, autor, categoria);
@@ -88,7 +88,7 @@ public class Biblioteca {
         return true;
     }
     
-    // Metodo para retirar un libro del sistema
+    
     public boolean retirarLibro(String codigo) {
         for (int i = 0; i < libros.size(); i++) {
             Libro libro = libros.get(i);
@@ -97,10 +97,10 @@ public class Biblioteca {
                     libros.remove(i);
                     return true;
                 } else {
-                    return false; // Esta prestado, no se puede retirar
+                    return false; 
                 }
             }
         }
-        return false; // No se encontro
+        return false; 
     }
 }

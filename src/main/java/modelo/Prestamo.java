@@ -13,14 +13,14 @@ public class Prestamo {
     private String nombreUsuario;
     private String fecha;
     
-    // Constructor
+    
     public Prestamo(Libro libro, String nombreUsuario, String fecha) {
         this.libro = libro;
         this.nombreUsuario = nombreUsuario;
         this.fecha = fecha;
     }
     
-    // Getters
+    
     public Libro getLibro() { 
         return libro; 
     }
